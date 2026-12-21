@@ -1,0 +1,418 @@
+{
+  "Zlatibor": {
+    "order": "3-4-2-5-1",
+    "forced": 14,
+    "sink_free": 195,
+    "n_states": 209,
+    "states_with_sink": 14,
+    "sink_cell_states": {
+      "fill (iii): waits for fill of the current package": 8,
+      "cut (cur): lower neighbour is cut later in the same package": 6,
+      "cut (ii): lower neighbour is cut by a later package": 7
+    },
+    "states_holding_class": {
+      "fill (iii): waits for fill of the current package": 8,
+      "cut (cur): lower neighbour is cut later in the same package": 6,
+      "cut (ii): lower neighbour is cut by a later package": 7
+    }
+  },
+  "slope along": {
+    "order": "2-5-4-1-3-6",
+    "forced": 102,
+    "sink_free": 115,
+    "n_states": 217,
+    "states_with_sink": 102,
+    "sink_cell_states": {
+      "cut (ii): lower neighbour is cut by a later package": 56,
+      "cut (cur): lower neighbour is cut later in the same package": 73,
+      "cut (iv): shared cell between its two visits": 1,
+      "fill (iii): waits for fill of the current package": 45,
+      "fill (ii): waits for fill of a later package": 14
+    },
+    "states_holding_class": {
+      "cut (ii): lower neighbour is cut by a later package": 30,
+      "cut (cur): lower neighbour is cut later in the same package": 44,
+      "cut (iv): shared cell between its two visits": 1,
+      "fill (iii): waits for fill of the current package": 37,
+      "fill (ii): waits for fill of a later package": 9
+    }
+  },
+  "slope across": {
+    "order": "2-3-4-1",
+    "forced": 36,
+    "sink_free": 104,
+    "n_states": 140,
+    "states_with_sink": 36,
+    "sink_cell_states": {
+      "cut (ii): lower neighbour is cut by a later package": 4,
+      "cut (cur): lower neighbour is cut later in the same package": 44,
+      "fill (iii): waits for fill of the current package": 15
+    },
+    "states_holding_class": {
+      "cut (ii): lower neighbour is cut by a later package": 4,
+      "cut (cur): lower neighbour is cut later in the same package": 26,
+      "fill (iii): waits for fill of the current package": 15
+    }
+  },
+  "ridges L/2, 0 deg": {
+    "order": "1-4-5-2-3-6",
+    "forced": 47,
+    "sink_free": 147,
+    "n_states": 194,
+    "states_with_sink": 47,
+    "sink_cell_states": {
+      "fill (iii): waits for fill of the current package": 67,
+      "cut (cur): lower neighbour is cut later in the same package": 5,
+      "cut (ii): lower neighbour is cut by a later package": 1,
+      "fill (ii): waits for fill of a later package": 4
+    },
+    "states_holding_class": {
+      "fill (iii): waits for fill of the current package": 43,
+      "cut (cur): lower neighbour is cut later in the same package": 5,
+      "cut (ii): lower neighbour is cut by a later package": 1,
+      "fill (ii): waits for fill of a later package": 4
+    }
+  },
+  "ridges L/4, 0 deg": {
+    "order": "6-10-11-2-1-3-14-16-8-9-13-7-12-4-5-15",
+    "forced": 15,
+    "sink_free": 190,
+    "n_states": 205,
+    "states_with_sink": 15,
+    "sink_cell_states": {
+      "fill (iii): waits for fill of the current package": 6,
+      "cut (cur): lower neighbour is cut later in the same package": 2,
+      "cut (ii): lower neighbour is cut by a later package": 3,
+      "cut (iv): shared cell between its two visits": 1,
+      "fill (ii): waits for fill of a later package": 7
+    },
+    "states_holding_class": {
+      "fill (iii): waits for fill of the current package": 6,
+      "cut (cur): lower neighbour is cut later in the same package": 2,
+      "cut (ii): lower neighbour is cut by a later package": 3,
+      "cut (iv): shared cell between its two visits": 1,
+      "fill (ii): waits for fill of a later package": 7
+    }
+  },
+  "ridges L/2, 90 deg": {
+    "order": "2-5-3-1-4",
+    "forced": 0,
+    "sink_free": 186,
+    "n_states": 186,
+    "states_with_sink": 0,
+    "sink_cell_states": {},
+    "states_holding_class": {}
+  },
+  "ridges L/4, 90 deg": {
+    "order": "4-1-2-3",
+    "forced": 160,
+    "sink_free": 79,
+    "n_states": 239,
+    "states_with_sink": 160,
+    "sink_cell_states": {
+      "cut (ii): lower neighbour is cut by a later package": 48,
+      "fill (iii): waits for fill of the current package": 77,
+      "fill (ii): waits for fill of a later package": 10,
+      "cut (cur): lower neighbour is cut later in the same package": 89
+    },
+    "states_holding_class": {
+      "cut (ii): lower neighbour is cut by a later package": 48,
+      "fill (iii): waits for fill of the current package": 65,
+      "fill (ii): waits for fill of a later package": 10,
+      "cut (cur): lower neighbour is cut later in the same package": 89
+    }
+  },
+  "basin": {
+    "order": "1-4-3-2",
+    "forced": 192,
+    "sink_free": 9,
+    "n_states": 201,
+    "states_with_sink": 192,
+    "sink_cell_states": {
+      "fill (ii): waits for fill of a later package": 127,
+      "fill (iii): waits for fill of the current package": 241,
+      "cut (cur): lower neighbour is cut later in the same package": 35,
+      "cut (ii): lower neighbour is cut by a later package": 1
+    },
+    "states_holding_class": {
+      "fill (ii): waits for fill of a later package": 119,
+      "fill (iii): waits for fill of the current package": 118,
+      "cut (cur): lower neighbour is cut later in the same package": 35,
+      "cut (ii): lower neighbour is cut by a later package": 1
+    }
+  },
+  "knoll": {
+    "order": "2-3-4-1",
+    "forced": 39,
+    "sink_free": 114,
+    "n_states": 153,
+    "states_with_sink": 39,
+    "sink_cell_states": {
+      "fill (iii): waits for fill of the current package": 43,
+      "cut (cur): lower neighbour is cut later in the same package": 3,
+      "fill (ii): waits for fill of a later package": 1
+    },
+    "states_holding_class": {
+      "fill (iii): waits for fill of the current package": 35,
+      "cut (cur): lower neighbour is cut later in the same package": 3,
+      "fill (ii): waits for fill of a later package": 1
+    }
+  },
+  "slope + ridges": {
+    "order": "1-6-4-7-5-2-3",
+    "forced": 60,
+    "sink_free": 143,
+    "n_states": 203,
+    "states_with_sink": 60,
+    "sink_cell_states": {
+      "fill (iii): waits for fill of the current package": 66,
+      "fill (ii): waits for fill of a later package": 21,
+      "cut (ii): lower neighbour is cut by a later package": 1
+    },
+    "states_holding_class": {
+      "fill (iii): waits for fill of the current package": 45,
+      "fill (ii): waits for fill of a later package": 15,
+      "cut (ii): lower neighbour is cut by a later package": 1
+    }
+  },
+  "slope + basin": {
+    "order": "1-2-4-3",
+    "forced": 136,
+    "sink_free": 10,
+    "n_states": 146,
+    "states_with_sink": 136,
+    "sink_cell_states": {
+      "fill (ii): waits for fill of a later package": 51,
+      "fill (iii): waits for fill of the current package": 170,
+      "cut (ii): lower neighbour is cut by a later package": 53,
+      "cut (cur): lower neighbour is cut later in the same package": 7,
+      "cut (iv): shared cell between its two visits": 22
+    },
+    "states_holding_class": {
+      "fill (ii): waits for fill of a later package": 49,
+      "fill (iii): waits for fill of the current package": 80,
+      "cut (ii): lower neighbour is cut by a later package": 42,
+      "cut (cur): lower neighbour is cut later in the same package": 7,
+      "cut (iv): shared cell between its two visits": 14
+    }
+  },
+  "slope + ridges + basin": {
+    "order": "3-4-1-2-5-6",
+    "forced": 176,
+    "sink_free": 16,
+    "n_states": 192,
+    "states_with_sink": 176,
+    "sink_cell_states": {
+      "fill (iii): waits for fill of the current package": 208,
+      "fill (ii): waits for fill of a later package": 245,
+      "cut (cur): lower neighbour is cut later in the same package": 13,
+      "cut (ii): lower neighbour is cut by a later package": 74,
+      "cut (iv): shared cell between its two visits": 32
+    },
+    "states_holding_class": {
+      "fill (iii): waits for fill of the current package": 153,
+      "fill (ii): waits for fill of a later package": 136,
+      "cut (cur): lower neighbour is cut later in the same package": 12,
+      "cut (ii): lower neighbour is cut by a later package": 37,
+      "cut (iv): shared cell between its two visits": 32
+    }
+  },
+  "field ell 100 m, seed 0": {
+    "order": "3-2-5-1-4",
+    "forced": 46,
+    "sink_free": 139,
+    "n_states": 185,
+    "states_with_sink": 46,
+    "sink_cell_states": {
+      "fill (iii): waits for fill of the current package": 5,
+      "cut (cur): lower neighbour is cut later in the same package": 36,
+      "cut (ii): lower neighbour is cut by a later package": 11
+    },
+    "states_holding_class": {
+      "fill (iii): waits for fill of the current package": 5,
+      "cut (cur): lower neighbour is cut later in the same package": 36,
+      "cut (ii): lower neighbour is cut by a later package": 6
+    }
+  },
+  "field ell 100 m, seed 1": {
+    "order": "1-3-4-2",
+    "forced": 140,
+    "sink_free": 43,
+    "n_states": 183,
+    "states_with_sink": 140,
+    "sink_cell_states": {
+      "fill (ii): waits for fill of a later package": 36,
+      "cut (ii): lower neighbour is cut by a later package": 37,
+      "cut (cur): lower neighbour is cut later in the same package": 86,
+      "fill (iii): waits for fill of the current package": 103
+    },
+    "states_holding_class": {
+      "fill (ii): waits for fill of a later package": 36,
+      "cut (ii): lower neighbour is cut by a later package": 20,
+      "cut (cur): lower neighbour is cut later in the same package": 71,
+      "fill (iii): waits for fill of the current package": 103
+    }
+  },
+  "field ell 100 m, seed 2": {
+    "order": "2-4-3-1-5",
+    "forced": 41,
+    "sink_free": 132,
+    "n_states": 173,
+    "states_with_sink": 41,
+    "sink_cell_states": {
+      "cut (cur): lower neighbour is cut later in the same package": 32,
+      "fill (iii): waits for fill of the current package": 9,
+      "cut (ii): lower neighbour is cut by a later package": 32
+    },
+    "states_holding_class": {
+      "cut (cur): lower neighbour is cut later in the same package": 32,
+      "fill (iii): waits for fill of the current package": 9,
+      "cut (ii): lower neighbour is cut by a later package": 17
+    }
+  },
+  "field ell 100 m, seed 3": {
+    "order": "2-4-5-1-3",
+    "forced": 72,
+    "sink_free": 109,
+    "n_states": 181,
+    "states_with_sink": 72,
+    "sink_cell_states": {
+      "cut (ii): lower neighbour is cut by a later package": 15,
+      "cut (cur): lower neighbour is cut later in the same package": 48,
+      "fill (iii): waits for fill of the current package": 20
+    },
+    "states_holding_class": {
+      "cut (ii): lower neighbour is cut by a later package": 10,
+      "cut (cur): lower neighbour is cut later in the same package": 46,
+      "fill (iii): waits for fill of the current package": 20
+    }
+  },
+  "field ell 100 m, seed 4": {
+    "order": "3-1-2-4",
+    "forced": 140,
+    "sink_free": 25,
+    "n_states": 165,
+    "states_with_sink": 140,
+    "sink_cell_states": {
+      "fill (iii): waits for fill of the current package": 205,
+      "cut (ii): lower neighbour is cut by a later package": 63,
+      "cut (cur): lower neighbour is cut later in the same package": 33,
+      "fill (ii): waits for fill of a later package": 34
+    },
+    "states_holding_class": {
+      "fill (iii): waits for fill of the current package": 135,
+      "cut (ii): lower neighbour is cut by a later package": 63,
+      "cut (cur): lower neighbour is cut later in the same package": 31,
+      "fill (ii): waits for fill of a later package": 33
+    }
+  },
+  "field ell 250 m, seed 0": {
+    "order": "1-3-4-2-5",
+    "forced": 33,
+    "sink_free": 133,
+    "n_states": 166,
+    "states_with_sink": 33,
+    "sink_cell_states": {
+      "cut (ii): lower neighbour is cut by a later package": 9,
+      "cut (cur): lower neighbour is cut later in the same package": 3,
+      "fill (iii): waits for fill of the current package": 22
+    },
+    "states_holding_class": {
+      "cut (ii): lower neighbour is cut by a later package": 8,
+      "cut (cur): lower neighbour is cut later in the same package": 3,
+      "fill (iii): waits for fill of the current package": 22
+    }
+  },
+  "field ell 250 m, seed 1": {
+    "order": "3-1-2-4",
+    "forced": 116,
+    "sink_free": 78,
+    "n_states": 194,
+    "states_with_sink": 116,
+    "sink_cell_states": {
+      "fill (iii): waits for fill of the current package": 280,
+      "cut (cur): lower neighbour is cut later in the same package": 19,
+      "fill (ii): waits for fill of a later package": 105,
+      "cut (ii): lower neighbour is cut by a later package": 16,
+      "cut (iv): shared cell between its two visits": 24
+    },
+    "states_holding_class": {
+      "fill (iii): waits for fill of the current package": 106,
+      "cut (cur): lower neighbour is cut later in the same package": 19,
+      "fill (ii): waits for fill of a later package": 17,
+      "cut (ii): lower neighbour is cut by a later package": 10,
+      "cut (iv): shared cell between its two visits": 23
+    }
+  },
+  "field ell 250 m, seed 2": {
+    "order": "2-3-1-4",
+    "forced": 123,
+    "sink_free": 110,
+    "n_states": 233,
+    "states_with_sink": 123,
+    "sink_cell_states": {
+      "cut (ii): lower neighbour is cut by a later package": 80,
+      "fill (iii): waits for fill of the current package": 92,
+      "fill (ii): waits for fill of a later package": 112,
+      "cut (cur): lower neighbour is cut later in the same package": 65,
+      "cut (iv): shared cell between its two visits": 30
+    },
+    "states_holding_class": {
+      "cut (ii): lower neighbour is cut by a later package": 31,
+      "fill (iii): waits for fill of the current package": 81,
+      "fill (ii): waits for fill of a later package": 59,
+      "cut (cur): lower neighbour is cut later in the same package": 63,
+      "cut (iv): shared cell between its two visits": 30
+    }
+  },
+  "field ell 250 m, seed 3": {
+    "order": "2-4-1-3",
+    "forced": 33,
+    "sink_free": 143,
+    "n_states": 176,
+    "states_with_sink": 33,
+    "sink_cell_states": {
+      "fill (iii): waits for fill of the current package": 18,
+      "cut (ii): lower neighbour is cut by a later package": 24,
+      "cut (cur): lower neighbour is cut later in the same package": 9
+    },
+    "states_holding_class": {
+      "fill (iii): waits for fill of the current package": 18,
+      "cut (ii): lower neighbour is cut by a later package": 12,
+      "cut (cur): lower neighbour is cut later in the same package": 6
+    }
+  },
+  "field ell 250 m, seed 4": {
+    "order": "2-3-1-4",
+    "forced": 90,
+    "sink_free": 141,
+    "n_states": 231,
+    "states_with_sink": 90,
+    "sink_cell_states": {
+      "cut (cur): lower neighbour is cut later in the same package": 60,
+      "cut (ii): lower neighbour is cut by a later package": 64,
+      "fill (iii): waits for fill of the current package": 29
+    },
+    "states_holding_class": {
+      "cut (cur): lower neighbour is cut later in the same package": 60,
+      "cut (ii): lower neighbour is cut by a later package": 59,
+      "fill (iii): waits for fill of the current package": 22
+    }
+  },
+  "synthetic_total": {
+    "sink_cell_states": {
+      "cut (ii): lower neighbour is cut by a later package": 592,
+      "cut (cur): lower neighbour is cut later in the same package": 662,
+      "cut (iv): shared cell between its two visits": 110,
+      "fill (iii): waits for fill of the current package": 1721,
+      "fill (ii): waits for fill of a later package": 767
+    },
+    "terrains_with_class": {
+      "cut (ii): lower neighbour is cut by a later package": 19,
+      "cut (cur): lower neighbour is cut later in the same package": 19,
+      "cut (iv): shared cell between its two visits": 6,
+      "fill (iii): waits for fill of the current package": 20,
+      "fill (ii): waits for fill of a later package": 13
+    }
+  }
+}

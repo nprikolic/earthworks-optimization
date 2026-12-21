@@ -153,11 +153,133 @@ class Grid:
         plt.show()
         return None
     
-    def calc_qtt(self, cost_func='bilinear', **kwargs):
-        """Računanje optimalnih količina linearnim programiranjem."""
-        
+    def calc_qtt(self, cost_func='bilinear', method='bipartite', tie_break=True,
+                 tie_seed=0, solver='highs', **kwargs):
+        """
+        Optimal allocation by linear programming.
+
+        method='bipartite' (canonical): variables only for (fill cell, cut cell)
+        pairs, sparse constraint matrix, one zero-cost dummy node for the
+        imbalance. With tie_break=True the optimum is made unique: the second
+        solve is restricted to the pairs with zero reduced cost in the first
+        (the optimal face) and minimises sum(q * w), w = (d / d_max)^2 plus a
+        fixed seeded term of order 1e-3. So among cost-optimal plans the one
+        with the most even haul lengths is returned, and it does not depend on
+        solver path.
+
+        method='dense': the submitted formulation (all cells x all cells), kept
+        for comparison only.
+
+        Result: self.qtt, an (n_cells x n_cells) array, rows = fill cells,
+        columns = cut cells. self.lp_info holds sizes, objective and times.
+        """
         if self.df_gridcell is None:
             raise ValueError("Podaci nisu učitani")
+        if method == 'dense':
+            return self._calc_qtt_dense(cost_func=cost_func, **kwargs)
+        if method != 'bipartite':
+            raise ValueError("Nepoznat method")
+
+        import time
+        from scipy import sparse
+
+        gc = self.df_gridcell
+        sum_ = gc["SUM"].to_numpy(dtype=float)
+        X = gc["X"].to_numpy(dtype=float)
+        Y = gc["Y"].to_numpy(dtype=float)
+        fill_idx = np.flatnonzero(sum_ > 0)
+        cut_idx = np.flatnonzero(sum_ < 0)
+        fill_vol = sum_[fill_idx]
+        cut_vol = -sum_[cut_idx]
+
+        dist = np.hypot(X[fill_idx, None] - X[None, cut_idx],
+                        Y[fill_idx, None] - Y[None, cut_idx])
+        cost_obj = Cost()
+        if cost_func == 'bilinear':
+            self.d_break = kwargs.get("d_break", cost_obj.bilinear.__defaults__[0])
+            cost = cost_obj.bilinear(dist, **kwargs)
+        elif cost_func == 'linear':
+            cost = cost_obj.linear(dist)
+        else:
+            raise ValueError("Nepoznata cost funkcija")
+
+        # Fixed tie-break weights (seeded; indexed by cell position in the table).
+        w = (dist / dist.max()) ** 2
+        rng = np.random.default_rng(tie_seed)
+        noise = rng.random((len(gc), len(gc)))
+        w = w + 1e-3 * noise[np.ix_(fill_idx, cut_idx)]
+
+        # Dummy node on the short side, zero cost to every real cell.
+        imbalance = fill_vol.sum() - cut_vol.sum()
+        dummy = None
+        if not np.isclose(imbalance, 0.0, atol=1e-9):
+            if imbalance > 0:      # more fill than cut: dummy cut (borrow)
+                dummy = 'cut'
+                cut_vol = np.append(cut_vol, imbalance)
+                cost = np.hstack([cost, np.zeros((len(fill_vol), 1))])
+                w = np.hstack([w, np.zeros((len(fill_vol), 1))])
+            else:                  # more cut than fill: dummy fill (spoil)
+                dummy = 'fill'
+                fill_vol = np.append(fill_vol, -imbalance)
+                cost = np.vstack([cost, np.zeros((1, len(cut_vol)))])
+                w = np.vstack([w, np.zeros((1, len(cut_vol)))])
+
+        nf, nc = len(fill_vol), len(cut_vol)
+        nvar = nf * nc
+        var = np.arange(nvar)
+        A = sparse.csr_matrix(
+            (np.ones(2 * nvar),
+             (np.concatenate([var // nc, nf + var % nc]), np.concatenate([var, var]))),
+            shape=(nf + nc, nvar))
+        b = np.concatenate([fill_vol, cut_vol])
+        c = cost.ravel()
+
+        t0 = time.perf_counter()
+        res = linprog(c, A_eq=A, b_eq=b, bounds=(0, None), method=solver)
+        if res.status != 0:
+            raise RuntimeError("LP: " + res.message)
+        t1 = time.perf_counter()
+        x = res.x
+        objective = float(c @ x)
+        n_face = None
+        if tie_break:
+            dual = res.eqlin.marginals
+            reduced = c - dual[:nf][var // nc] - dual[nf:][var % nc]
+            face = np.flatnonzero(np.abs(reduced) <= 1e-7)
+            n_face = int(len(face))
+            res2 = linprog(w.ravel()[face], A_eq=A[:, face], b_eq=b,
+                           bounds=(0, None), method=solver)
+            if res2.status != 0:
+                raise RuntimeError("LP tie-break: " + res2.message)
+            x = np.zeros(nvar)
+            x[face] = res2.x
+            obj2 = float(c @ x)
+            if abs(obj2 - objective) > 1e-6 * max(1.0, abs(objective)):
+                raise RuntimeError("tie-break changed the objective: %r vs %r"
+                                   % (obj2, objective))
+        t2 = time.perf_counter()
+
+        q = x.reshape(nf, nc)
+        if dummy == 'cut':
+            q = q[:, :-1]
+        elif dummy == 'fill':
+            q = q[:-1, :]
+        q = np.where(q > 1e-6, q, 0.0)     # solver noise, m^3
+        qtt = np.zeros((len(gc), len(gc)))
+        qtt[np.ix_(fill_idx, cut_idx)] = q
+        self.qtt = qtt
+        self.lp_info = {
+            "method": "bipartite", "n_fill": int(len(fill_idx)),
+            "n_cut": int(len(cut_idx)), "dummy": dummy,
+            "imbalance_m3": float(imbalance), "n_variables": int(nvar),
+            "n_constraints": int(nf + nc), "objective": objective,
+            "n_optimal_face": n_face, "time_lp_s": t1 - t0,
+            "time_tiebreak_s": t2 - t1,
+        }
+        return self.qtt
+
+    def _calc_qtt_dense(self, cost_func='bilinear', **kwargs):
+        """Submitted formulation: all cells x all cells, dense matrix."""
 
         sum_ = self.df_gridcell["SUM"].to_numpy()
         supply = np.maximum(sum_, 0)
@@ -651,38 +773,45 @@ class Grid:
         plt.show()
 
     def calc_gridstep(self):
+        """
+        Cell-mean elevation of both surfaces, from the four corner points.
 
-        df_gridstep=pd.DataFrame()
-        df_gridstep['X']=self.df_gridcell['X']
-        df_gridstep['Y']=self.df_gridcell['Y']
-         
-        point_lookup = {(round(row.X, 3), round(row.Y, 3)): row.ELEV2 for row in self.df_pointvol.itertuples()}
+        Columns: X, Y, Z_existing (ELEV2, the terrain before the works) and
+        Z_design (ELEV1, the finished surface). There is deliberately no plain
+        "Z" column: the submitted code built one from ELEV2 and used it as the
+        design surface.
+
+        The cell size comes from the grid spacing, not from ScaleX/ScaleY,
+        which is the block insertion scale and depends on drawing units.
+        """
+        gc = self.df_gridcell
+        dx = float(np.median(np.diff(np.sort(gc["X"].unique()))))
+        dy = float(np.median(np.diff(np.sort(gc["Y"].unique()))))
+
+        point_lookup = {
+            (round(row.X, 3), round(row.Y, 3)): (row.ELEV2, row.ELEV1)
+            for row in self.df_pointvol.itertuples()
+        }
 
         records = []
-        for row in self.df_gridcell.itertuples():
+        for row in gc.itertuples():
             x, y = row.X, row.Y
-            dx, dy = row.ScaleX, row.ScaleY
-
-            neighbors = [
-                (round(x - dx/2, 3), round(y - dy/2, 3)),
-                (round(x - dx/2, 3), round(y + dy/2, 3)),
-                (round(x + dx/2, 3), round(y - dy/2, 3)),
-                (round(x + dx/2, 3), round(y + dy/2, 3)),
+            corners = [
+                point_lookup.get((round(x + sx * dx / 2, 3), round(y + sy * dy / 2, 3)))
+                for sx in (-1, 1) for sy in (-1, 1)
             ]
-
-            elevs = [point_lookup.get(pt) for pt in neighbors]
-
-            if None not in elevs:
-                z = np.mean(elevs)
+            if None in corners:
+                records.append((x, y, np.nan, np.nan))
             else:
-                z = np.nan
+                z_existing, z_design = np.mean(corners, axis=0)
+                records.append((x, y, z_existing, z_design))
 
-            records.append((x, y, z))
-
-        self.df_gridstep = pd.DataFrame(records, columns=["X", "Y", "Z"])
+        self.df_gridstep = pd.DataFrame(
+            records, columns=["X", "Y", "Z_existing", "Z_design"]
+        )
 
         return self.df_gridstep
-  
+
     def plot_cluster_steps(self, baseline=-20):
         dx = float(self.df_pointvol.loc[self.df_pointvol["X"] != 0, "X"].min())
         dy = float(self.df_pointvol.loc[self.df_pointvol["Y"] != 0, "Y"].min())

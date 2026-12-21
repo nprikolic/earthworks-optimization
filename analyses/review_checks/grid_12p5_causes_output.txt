@@ -1,0 +1,22 @@
+=== 25 m: 336 cells in the works; sinks of the existing ground in the works: 0 
+   face advance      sink-free 195 of 209 (93.3%), forced 14; with a sink  14 =   1 in which every sink is a fill cell that waits for its fill (0 of them: only a hollow of the existing ground) +  13 with another sink (13 of its 13 sink cell-states in cells of net cut)
+   nearest neighbour sink-free 127 of 209 (60.8%); with a sink  82 =  60 in which every sink is a fill cell that waits for its fill (0 of them: only a hollow of the existing ground) +  22 with another sink (22 of its 22 sink cell-states in cells of net cut)
+   row-major raster  sink-free 163 of 209 (78.0%); with a sink  46 =   6 in which every sink is a fill cell that waits for its fill (0 of them: only a hollow of the existing ground) +  40 with another sink (45 of its 45 sink cell-states in cells of net cut)
+   the 25 m runs reproduce the frozen numbers (195, 127 and 163 of 209; 14 forced)
+=== 12.5 m: 1207 cells in the works; sinks of the existing ground in the works: 1 X 831.25, Y 68.75, pond 13.0 cm, net fill 915 m3
+   face advance      sink-free 545 of 734 (74.3%), forced 189; with a sink 189 = 177 in which every sink is a fill cell that waits for its fill (59 of them: only a hollow of the existing ground) +  12 with another sink (12 of its 12 sink cell-states in cells of net cut)
+   nearest neighbour sink-free 212 of 734 (28.9%); with a sink 522 = 442 in which every sink is a fill cell that waits for its fill (40 of them: only a hollow of the existing ground) +  80 with another sink (17 of its 81 sink cell-states in cells of net cut)
+   row-major raster  sink-free 456 of 734 (62.1%); with a sink 278 = 141 in which every sink is a fill cell that waits for its fill (25 of them: only a hollow of the existing ground) + 137 with another sink (137 of its 137 sink cell-states in cells of net cut)
+
+packages, 12.5 m against 25 m (same label): distance between the centroids of the cut / of the fill
+   package 1: 2.0 m / 3.5 m; volume 17636 against 16488 m3
+   package 2: 3.9 m / 3.8 m; volume 24894 against 22497 m3
+   package 3: 2.0 m / 1.9 m; volume 40390 against 37789 m3
+   package 4: 4.4 m / 0.6 m; volume 131863 against 132898 m3
+   package 5: 3.3 m / 2.8 m; volume 131879 against 131422 m3
+   largest shift 4.4 m
+
+12.5 m, all 120 package orders under face advance: best 3-4-2-5-1 (forced 189, sink-free 545 of 734); orders free of sinks 0; states with a sink over the orders: least 189, median 656, most 725 (172 s)
+   the best order is the adopted one, and the search gives the same counts as the run above
+
+written grid_12p5_causes_results.json (186 s)

@@ -1,0 +1,231 @@
+{
+  "scope": {
+    "aggregation": "sum of FILL/CUT/SUM, mean elevations, regular block centres",
+    "C2": 0.015,
+    "k": "3 short + 2 long"
+  },
+  "resolutions": {
+    "25 m": {
+      "block_m": 25.0,
+      "n_cells": 714,
+      "n_active": 336,
+      "n_cut_cells": 195,
+      "n_fill_cells": 141,
+      "partial_blocks": 0,
+      "moved_volume_m3": 341093.69999999995,
+      "haul_volume_m3m": 111145521.83317922,
+      "mean_haul_m": 325.8504095302236,
+      "n_transports": 331,
+      "lp": {
+        "method": "bipartite",
+        "n_fill": 141,
+        "n_cut": 195,
+        "dummy": "cut",
+        "imbalance_m3": 4038.4000000000233,
+        "n_variables": 27636,
+        "n_constraints": 337,
+        "objective": 3475346.634151553,
+        "n_optimal_face": 387,
+        "time_lp_s": 0.41909949999990204,
+        "time_tiebreak_s": 0.005016799999793875
+      },
+      "lp_time_s": 0.42957599999954255,
+      "packages": [
+        {
+          "volume_m3": 16488.100000000002,
+          "n_transports": 34,
+          "n_cut_cells": 18
+        },
+        {
+          "volume_m3": 22497.000000000004,
+          "n_transports": 36,
+          "n_cut_cells": 26
+        },
+        {
+          "volume_m3": 37789.49999999999,
+          "n_transports": 62,
+          "n_cut_cells": 40
+        },
+        {
+          "volume_m3": 132897.59999999998,
+          "n_transports": 94,
+          "n_cut_cells": 56
+        },
+        {
+          "volume_m3": 131421.5,
+          "n_transports": 105,
+          "n_cut_cells": 69
+        }
+      ],
+      "sequencing": {
+        "best_order": "3-4-2-5-1",
+        "face": {
+          "travel_m": 6777.366245736338,
+          "forced": 14,
+          "sink_free": 195,
+          "n_states": 209
+        },
+        "nn": {
+          "travel_m": 6200.365344591438,
+          "sink_free": 127
+        },
+        "row": {
+          "travel_m": 9782.050375777275,
+          "sink_free": 163
+        },
+        "n_orders_sink_free": 0,
+        "median_states_with_sink": 125.0,
+        "sinks_existing": 0,
+        "sinks_design": 0
+      }
+    },
+    "50 m": {
+      "block_m": 50.0,
+      "n_cells": 182,
+      "n_active": 105,
+      "n_cut_cells": 56,
+      "n_fill_cells": 49,
+      "partial_blocks": 7,
+      "moved_volume_m3": 335571.4,
+      "haul_volume_m3m": 111911363.69178665,
+      "mean_haul_m": 333.4949393535523,
+      "n_transports": 103,
+      "lp": {
+        "method": "bipartite",
+        "n_fill": 49,
+        "n_cut": 56,
+        "dummy": "cut",
+        "imbalance_m3": 4038.4000000000233,
+        "n_variables": 2793,
+        "n_constraints": 106,
+        "objective": 3505014.657329692,
+        "n_optimal_face": 124,
+        "time_lp_s": 0.020872299999609822,
+        "time_tiebreak_s": 0.004598999999871012
+      },
+      "lp_time_s": 0.026491900000110036,
+      "packages": [
+        {
+          "volume_m3": 15508.6,
+          "n_transports": 9,
+          "n_cut_cells": 4
+        },
+        {
+          "volume_m3": 15656.000000000002,
+          "n_transports": 9,
+          "n_cut_cells": 7
+        },
+        {
+          "volume_m3": 35631.9,
+          "n_transports": 15,
+          "n_cut_cells": 12
+        },
+        {
+          "volume_m3": 133482.00000000003,
+          "n_transports": 34,
+          "n_cut_cells": 19
+        },
+        {
+          "volume_m3": 135292.9,
+          "n_transports": 36,
+          "n_cut_cells": 22
+        }
+      ],
+      "sequencing": {
+        "best_order": "3-4-1-2-5",
+        "face": {
+          "travel_m": 3433.0375581312273,
+          "forced": 0,
+          "sink_free": 64,
+          "n_states": 64
+        },
+        "nn": {
+          "travel_m": 3323.4706724766825,
+          "sink_free": 62
+        },
+        "row": {
+          "travel_m": 4538.428823403646,
+          "sink_free": 62
+        },
+        "n_orders_sink_free": 35,
+        "median_states_with_sink": 5.0,
+        "sinks_existing": 0,
+        "sinks_design": 0
+      }
+    },
+    "75 m": {
+      "block_m": 75.0,
+      "n_cells": 85,
+      "n_active": 57,
+      "n_cut_cells": 27,
+      "n_fill_cells": 30,
+      "partial_blocks": 17,
+      "moved_volume_m3": 321258.8000000001,
+      "haul_volume_m3m": 110605729.7405415,
+      "mean_haul_m": 344.28856031505273,
+      "n_transports": 54,
+      "lp": {
+        "method": "bipartite",
+        "n_fill": 30,
+        "n_cut": 27,
+        "dummy": "cut",
+        "imbalance_m3": 4038.399999999965,
+        "n_variables": 840,
+        "n_constraints": 58,
+        "objective": 3585933.2211081223,
+        "n_optimal_face": 65,
+        "time_lp_s": 0.006635299999288691,
+        "time_tiebreak_s": 0.0028023000004395726
+      },
+      "lp_time_s": 0.010195400000156951,
+      "packages": [
+        {
+          "volume_m3": 9801.9,
+          "n_transports": 4,
+          "n_cut_cells": 3
+        },
+        {
+          "volume_m3": 8480.6,
+          "n_transports": 5,
+          "n_cut_cells": 5
+        },
+        {
+          "volume_m3": 11733.3,
+          "n_transports": 5,
+          "n_cut_cells": 5
+        },
+        {
+          "volume_m3": 148403.4,
+          "n_transports": 21,
+          "n_cut_cells": 10
+        },
+        {
+          "volume_m3": 142839.60000000003,
+          "n_transports": 19,
+          "n_cut_cells": 12
+        }
+      ],
+      "sequencing": {
+        "best_order": "2-4-1-5-3",
+        "face": {
+          "travel_m": 3389.423580565393,
+          "forced": 0,
+          "sink_free": 35,
+          "n_states": 35
+        },
+        "nn": {
+          "travel_m": 3389.423580565393,
+          "sink_free": 35
+        },
+        "row": {
+          "travel_m": 4236.524468130753,
+          "sink_free": 31
+        },
+        "n_orders_sink_free": 120,
+        "median_states_with_sink": 0.0,
+        "sinks_existing": 0,
+        "sinks_design": 0
+      }
+    }
+  }
+}

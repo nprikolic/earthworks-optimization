@@ -1,0 +1,141 @@
+{
+ "date": "2026-12-15",
+ "order": "3-4-2-5-1",
+ "counting_rule": "dynamics.SiteModel.sinks (cells of the works, design low points left out)",
+ "grids": {
+  "25": {
+   "cells_in_works": 336,
+   "design_sinks_in_works": 0,
+   "existing_hollows_in_works": [],
+   "rules": {
+    "face": {
+     "states": 209,
+     "forced": 14,
+     "with_sink": 14,
+     "fill": 1,
+     "other": 13,
+     "fill_only_existing_hollow": 0,
+     "other_sink_cell_states": 13,
+     "other_sink_cell_states_in_net_cut_cells": 13,
+     "sink_free": 195
+    },
+    "nn": {
+     "states": 209,
+     "forced": null,
+     "with_sink": 82,
+     "fill": 60,
+     "other": 22,
+     "fill_only_existing_hollow": 0,
+     "other_sink_cell_states": 22,
+     "other_sink_cell_states_in_net_cut_cells": 22,
+     "sink_free": 127
+    },
+    "row": {
+     "states": 209,
+     "forced": null,
+     "with_sink": 46,
+     "fill": 6,
+     "other": 40,
+     "fill_only_existing_hollow": 0,
+     "other_sink_cell_states": 45,
+     "other_sink_cell_states_in_net_cut_cells": 45,
+     "sink_free": 163
+    }
+   }
+  },
+  "12.5": {
+   "cells_in_works": 1207,
+   "design_sinks_in_works": 1,
+   "existing_hollows_in_works": [
+    {
+     "X": 831.25,
+     "Y": 68.75,
+     "pond_depth_m": 0.12969999999984339,
+     "net_fill_m3": 914.9
+    }
+   ],
+   "rules": {
+    "face": {
+     "states": 734,
+     "forced": 189,
+     "with_sink": 189,
+     "fill": 177,
+     "other": 12,
+     "fill_only_existing_hollow": 59,
+     "other_sink_cell_states": 12,
+     "other_sink_cell_states_in_net_cut_cells": 12,
+     "sink_free": 545
+    },
+    "nn": {
+     "states": 734,
+     "forced": null,
+     "with_sink": 522,
+     "fill": 442,
+     "other": 80,
+     "fill_only_existing_hollow": 40,
+     "other_sink_cell_states": 81,
+     "other_sink_cell_states_in_net_cut_cells": 17,
+     "sink_free": 212
+    },
+    "row": {
+     "states": 734,
+     "forced": null,
+     "with_sink": 278,
+     "fill": 141,
+     "other": 137,
+     "fill_only_existing_hollow": 25,
+     "other_sink_cell_states": 137,
+     "other_sink_cell_states_in_net_cut_cells": 137,
+     "sink_free": 456
+    }
+   }
+  }
+ },
+ "packages": {
+  "1": {
+   "cut_centroid_shift_m": 1.9654737145998749,
+   "fill_centroid_shift_m": 3.45719240418142,
+   "volume_25_m3": 16488.100000000002,
+   "volume_12p5_m3": 17636.3
+  },
+  "2": {
+   "cut_centroid_shift_m": 3.9457879972262897,
+   "fill_centroid_shift_m": 3.791235072008116,
+   "volume_25_m3": 22497.000000000004,
+   "volume_12p5_m3": 24893.999999999996
+  },
+  "3": {
+   "cut_centroid_shift_m": 1.952809717826879,
+   "fill_centroid_shift_m": 1.8632822817948334,
+   "volume_25_m3": 37789.49999999999,
+   "volume_12p5_m3": 40390.100000000006
+  },
+  "4": {
+   "cut_centroid_shift_m": 4.400828841331857,
+   "fill_centroid_shift_m": 0.5518574840212231,
+   "volume_25_m3": 132897.59999999998,
+   "volume_12p5_m3": 131862.90000000002
+  },
+  "5": {
+   "cut_centroid_shift_m": 3.3412855910875137,
+   "fill_centroid_shift_m": 2.8490882367058177,
+   "volume_25_m3": 131421.5,
+   "volume_12p5_m3": 131878.9
+  }
+ },
+ "largest_centroid_shift_m": 4.400828841331857,
+ "search_12p5": {
+  "best_order": "3-4-2-5-1",
+  "forced": 189,
+  "sink_free": 545,
+  "states": 734,
+  "orders_free_of_sinks": 0,
+  "with_sink_min_median_max": [
+   189,
+   656.0,
+   725
+  ],
+  "runtime_s": 171.88601303100586
+ },
+ "runtime_s": 186.25779700279236
+}

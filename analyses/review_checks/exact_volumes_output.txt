@@ -1,0 +1,18 @@
+top: 8649 faces from top.srf (34 s)
+bot: 3062 faces from bot.srf (12 s)
+design: 8649 faces -> 8649 triangles, covers 100.0% of the window; existing: 3062 -> 3062, covers 100.0%; both 100.0% (1 s)
+reference (samples of 0.50 m): cut 348622, fill 350059, fill - cut +1437; deepest cut -7.92 m, highest fill 16.66 m
+
+GCM at 25 m (714 cells): cut 344597, fill 348635, fill - cut +4038
+   GCM against the reference: cut -4025 m3 (-1.15%), fill -1424 m3 (-0.41%)
+   per cell, cut: |difference| mean 8.8 m3, largest 392.6 m3; cells off by more than 5% and 10 m3: 23 of 213 with cut
+   per cell, fill: |difference| mean 6.2 m3, largest 244.4 m3; cells off by more than 5% and 10 m3: 16 of 163 with fill
+   per cell, net volume: |difference| mean 15.0 m3, largest 392.6 m3; sign of the net differs in 0 cells (|net| > 10 m3)
+   largest cut differences (X, Y, GCM, reference): 312.5, 62.5: 1026 / 1418; 337.5, 62.5: 1286 / 1642; 462.5, 137.5: 1645 / 1956; 287.5, 62.5: 664 / 970; 437.5, 137.5: 1752 / 2034; 487.5, 137.5: 1975 / 2249
+
+GCM at 12.5 m (2856 cells): cut 347663, fill 349090, fill - cut +1427
+   GCM against the reference: cut -959 m3 (-0.28%), fill -969 m3 (-0.28%)
+   per cell, cut: |difference| mean 0.8 m3, largest 38.8 m3; cells off by more than 5% and 10 m3: 29 of 737 with cut
+   per cell, fill: |difference| mean 1.0 m3, largest 73.5 m3; cells off by more than 5% and 10 m3: 18 of 519 with fill
+   per cell, net volume: |difference| mean 1.8 m3, largest 73.5 m3; sign of the net differs in 0 cells (|net| > 10 m3)
+   largest cut differences (X, Y, GCM, reference): 331.2, 56.2: 367 / 406; 593.8, 131.2: 945 / 979; 306.2, 56.2: 335 / 369; 318.8, 56.2: 353 / 386; 931.2, 181.2: 229 / 260; 631.2, 181.2: 657 / 627

@@ -1,0 +1,403 @@
+{
+  "scope": {
+    "package_order": "3-4-2-5-1",
+    "fill_rule": "transport",
+    "C2": 0.015,
+    "n_seeds": 50
+  },
+  "fixed_rules": {
+    "face": {
+      "travel_m": 6777.366245736338,
+      "transfer_m": 925.2406251568018,
+      "forced": 14,
+      "sink_free_states": 195,
+      "n_states": 209,
+      "per_package": {
+        "3": {
+          "travel_m": 1439.8588928626305,
+          "forced": 9,
+          "sink_free": 31,
+          "n_steps": 40
+        },
+        "4": {
+          "travel_m": 1860.941940003095,
+          "forced": 2,
+          "sink_free": 54,
+          "n_steps": 56
+        },
+        "2": {
+          "travel_m": 788.415776431139,
+          "forced": 0,
+          "sink_free": 26,
+          "n_steps": 26
+        },
+        "5": {
+          "travel_m": 1976.3119345423652,
+          "forced": 3,
+          "sink_free": 66,
+          "n_steps": 69
+        },
+        "1": {
+          "travel_m": 711.8377018971087,
+          "forced": 0,
+          "sink_free": 18,
+          "n_steps": 18
+        }
+      },
+      "max_gap_to_design_m": 3.1725247881180394,
+      "borrow_m3": 4038.4000000000233
+    },
+    "nn": {
+      "travel_m": 6200.365344591438,
+      "transfer_m": 772.7207591867345,
+      "forced": 0,
+      "sink_free_states": 127,
+      "n_states": 209,
+      "per_package": {
+        "3": {
+          "travel_m": 1338.6432134241043,
+          "forced": 0,
+          "sink_free": 22,
+          "n_steps": 40
+        },
+        "4": {
+          "travel_m": 1580.6693190603592,
+          "forced": 0,
+          "sink_free": 17,
+          "n_steps": 56
+        },
+        "2": {
+          "travel_m": 788.415776431139,
+          "forced": 0,
+          "sink_free": 26,
+          "n_steps": 26
+        },
+        "5": {
+          "travel_m": 1906.0660171779823,
+          "forced": 0,
+          "sink_free": 45,
+          "n_steps": 69
+        },
+        "1": {
+          "travel_m": 586.5710184978536,
+          "forced": 0,
+          "sink_free": 17,
+          "n_steps": 18
+        }
+      },
+      "max_gap_to_design_m": 3.1725247881180394,
+      "borrow_m3": 4038.4000000000233
+    },
+    "row": {
+      "travel_m": 9782.050375777275,
+      "transfer_m": 1292.2810337008252,
+      "forced": 0,
+      "sink_free_states": 163,
+      "n_states": 209,
+      "per_package": {
+        "3": {
+          "travel_m": 2687.947986829925,
+          "forced": 0,
+          "sink_free": 16,
+          "n_steps": 40
+        },
+        "4": {
+          "travel_m": 2253.4208203113544,
+          "forced": 0,
+          "sink_free": 36,
+          "n_steps": 56
+        },
+        "2": {
+          "travel_m": 1071.4737255908722,
+          "forced": 0,
+          "sink_free": 26,
+          "n_steps": 26
+        },
+        "5": {
+          "travel_m": 3114.914522966154,
+          "forced": 0,
+          "sink_free": 69,
+          "n_steps": 69
+        },
+        "1": {
+          "travel_m": 654.2933200789678,
+          "forced": 0,
+          "sink_free": 16,
+          "n_steps": 18
+        }
+      },
+      "max_gap_to_design_m": 3.1725247881180394,
+      "borrow_m3": 4038.4000000000233
+    },
+    "serpentine": {
+      "travel_m": 9627.839071811117,
+      "transfer_m": 1371.6978769637385,
+      "forced": 0,
+      "sink_free_states": 57,
+      "n_states": 209,
+      "per_package": {
+        "3": {
+          "travel_m": 1474.1925134113797,
+          "forced": 0,
+          "sink_free": 0,
+          "n_steps": 40
+        },
+        "4": {
+          "travel_m": 2419.640747878383,
+          "forced": 0,
+          "sink_free": 5,
+          "n_steps": 56
+        },
+        "2": {
+          "travel_m": 1275.9995531042387,
+          "forced": 0,
+          "sink_free": 17,
+          "n_steps": 26
+        },
+        "5": {
+          "travel_m": 3245.572897260948,
+          "forced": 0,
+          "sink_free": 17,
+          "n_steps": 69
+        },
+        "1": {
+          "travel_m": 1212.4333601561666,
+          "forced": 0,
+          "sink_free": 18,
+          "n_steps": 18
+        }
+      },
+      "max_gap_to_design_m": 3.1725247881180394,
+      "borrow_m3": 4038.4000000000233
+    },
+    "hilbert": {
+      "travel_m": 10909.697638280788,
+      "transfer_m": 1468.71784087994,
+      "forced": 0,
+      "sink_free_states": 56,
+      "n_states": 209,
+      "per_package": {
+        "3": {
+          "travel_m": 1601.261107039159,
+          "forced": 0,
+          "sink_free": 0,
+          "n_steps": 40
+        },
+        "4": {
+          "travel_m": 2769.122483156796,
+          "forced": 0,
+          "sink_free": 2,
+          "n_steps": 56
+        },
+        "2": {
+          "travel_m": 1236.267478242101,
+          "forced": 0,
+          "sink_free": 14,
+          "n_steps": 26
+        },
+        "5": {
+          "travel_m": 3943.5996334179367,
+          "forced": 0,
+          "sink_free": 24,
+          "n_steps": 69
+        },
+        "1": {
+          "travel_m": 1359.4469364247952,
+          "forced": 0,
+          "sink_free": 16,
+          "n_steps": 18
+        }
+      },
+      "max_gap_to_design_m": 3.1725247881180394,
+      "borrow_m3": 4038.4000000000233
+    },
+    "shortest_path": {
+      "travel_m": 5366.804849283926,
+      "transfer_m": 951.4949448052013,
+      "forced": 0,
+      "sink_free_states": 132,
+      "n_states": 209,
+      "per_package": {
+        "3": {
+          "travel_m": 1006.0660171779821,
+          "forced": 0,
+          "sink_free": 20,
+          "n_steps": 40
+        },
+        "4": {
+          "travel_m": 1375.0,
+          "forced": 0,
+          "sink_free": 20,
+          "n_steps": 56
+        },
+        "2": {
+          "travel_m": 732.5140769936443,
+          "forced": 0,
+          "sink_free": 24,
+          "n_steps": 26
+        },
+        "5": {
+          "travel_m": 1710.3553390593274,
+          "forced": 0,
+          "sink_free": 51,
+          "n_steps": 69
+        },
+        "1": {
+          "travel_m": 542.8694160529717,
+          "forced": 0,
+          "sink_free": 17,
+          "n_steps": 18
+        }
+      },
+      "max_gap_to_design_m": 3.1725247881180394,
+      "borrow_m3": 4038.4000000000233
+    }
+  },
+  "seeded_rules": {
+    "random": {
+      "travel_m": {
+        "mean": 24275.630538241123,
+        "min": 22863.531743525833,
+        "max": 26155.372627623536
+      },
+      "transfer_m": {
+        "mean": 1032.4562613878882,
+        "min": 621.0237470730231,
+        "max": 1382.519611954294
+      },
+      "forced": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "dry_states": {
+        "mean": 43.86,
+        "min": 22.0,
+        "max": 72.0
+      }
+    },
+    "face_randchoice": {
+      "travel_m": {
+        "mean": 22526.657221199126,
+        "min": 20834.311600683166,
+        "max": 24152.584173284125
+      },
+      "transfer_m": {
+        "mean": 877.0617467109789,
+        "min": 539.5670051294504,
+        "max": 1159.2540115568463
+      },
+      "forced": {
+        "mean": 21.86,
+        "min": 10.0,
+        "max": 66.0
+      },
+      "dry_states": {
+        "mean": 187.14,
+        "min": 143.0,
+        "max": 199.0
+      }
+    },
+    "face_randseed": {
+      "travel_m": {
+        "mean": 7275.05394811583,
+        "min": 6661.594516271263,
+        "max": 7630.763308388922
+      },
+      "transfer_m": {
+        "mean": 822.4226638010686,
+        "min": 527.0108236709048,
+        "max": 1193.151616074781
+      },
+      "forced": {
+        "mean": 55.82,
+        "min": 10.0,
+        "max": 66.0
+      },
+      "dry_states": {
+        "mean": 153.18,
+        "min": 143.0,
+        "max": 199.0
+      }
+    }
+  },
+  "shortest_path": {
+    "per_package": {
+      "1": {
+        "travel_m": 542.8694160529717,
+        "n_cells": 18
+      },
+      "2": {
+        "travel_m": 732.5140769936443,
+        "n_cells": 26
+      },
+      "3": {
+        "travel_m": 1006.0660171779821,
+        "n_cells": 40
+      },
+      "4": {
+        "travel_m": 1375.0,
+        "n_cells": 56
+      },
+      "5": {
+        "travel_m": 1710.3553390593274,
+        "n_cells": 69
+      }
+    },
+    "total_m": 5366.804849283925,
+    "method": "multi-start nearest neighbour + 2-opt + Or-opt, open path, ignores drainage; replay from the end lower on the design surface"
+  },
+  "travel_gap_vs_shortest": {
+    "face": {
+      "total_pct": 26.283075984039538,
+      "per_package_pct": {
+        "1": 31.125033175132778,
+        "2": 7.6314846626462485,
+        "3": 43.11773464940587,
+        "4": 35.34123200022508,
+        "5": 15.549786024540978
+      }
+    },
+    "nn": {
+      "total_pct": 15.531783225148054,
+      "per_package_pct": {
+        "1": 8.05011318608113,
+        "2": 7.6314846626462485,
+        "3": 33.05719411724115,
+        "4": 14.957768658935212,
+        "5": 11.442691097529067
+      }
+    },
+    "row": {
+      "total_pct": 82.26953747130308,
+      "per_package_pct": {
+        "1": 20.524991965125494,
+        "2": 46.27346548592934,
+        "3": 167.17411590639216,
+        "4": 63.885150568098496,
+        "5": 82.12089919743318
+      }
+    },
+    "serpentine": {
+      "total_pct": 79.39610889886795,
+      "per_package_pct": {
+        "1": 123.33793805725475,
+        "2": 74.19454358353717,
+        "3": 46.53039544527044,
+        "4": 75.97387257297332,
+        "5": 89.76015235792872
+      }
+    },
+    "hilbert": {
+      "total_pct": 103.28105725208978,
+      "per_package_pct": {
+        "1": 150.41877405967998,
+        "2": 68.77047377928108,
+        "3": 59.16063953046549,
+        "4": 101.39072604776698,
+        "5": 130.57194860963008
+      }
+    }
+  },
+  "runtime_s": 121.23247504234314
+}
