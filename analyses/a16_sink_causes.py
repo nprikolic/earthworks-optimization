@@ -11,7 +11,7 @@ Every sink of every state of a face-advance run is put in one class:
   fill cell that has not received all its fill
     (ii)  the missing fill comes only from a LATER package
     (iii) missing fill comes from the CURRENT package: the cell is enclosed
-          by neighbours raised before it (fill cells rise one at a time)
+          by neighbours raised before it (fill cells rise separately)
   other   anything else (printed in full)
 
     python analyses/a16_sink_causes.py            Zlatibor and all synthetic terrains

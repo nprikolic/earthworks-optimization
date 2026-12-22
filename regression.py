@@ -2,7 +2,7 @@
 regression.py - regenerate every number of the Zlatibor case and compare it
 with the stored reference (regression_reference.json, next to this file).
 
-    python regression.py            full run (about 8 min: tries all 120 package orders)
+    python regression.py            full run (one to three minutes: tries all 120 package orders)
     python regression.py --quick    skip the package-order search (about 30 s);
                                     the stored adopted order is reused
     python regression.py --update   write the current numbers as the new reference

@@ -12,10 +12,10 @@ strictly like-for-like basis.
 Allocators implemented (all on the same supply/demand/cost data):
 
     1. lp_allocate     - the canonical scipy HiGHS transportation LP (optimal).
-    2. nearest_fill    - each supply (cut) cell sends its material to the
-                         nearest demand (fill) cell(s) with remaining capacity,
-                         processed greedily by ascending haul distance from that
-                         supply cell.
+    2. nearest_fill    - each net-fill cell ("supply" in this module), the
+                         largest first, draws on its nearest net-cut cells
+                         ("demand") that still have material, by ascending haul
+                         distance.
     3. greedy          - globally process all candidate (supply, demand) pairs
                          in ascending haul distance and ship as much as possible
                          on each pair until supply/demand are exhausted.
@@ -145,8 +145,8 @@ def lp_allocate(prob):
 
 
 # -----------------------------------------------------------------------------
-# Allocator 2: nearest_fill - each supply cell ships to its nearest demand
-# cell(s) with remaining capacity (greedy by distance, per supply cell).
+# Allocator 2: nearest_fill - each net-fill cell ("supply" in this module), the
+# largest first, draws on its nearest net-cut cells ("demand").
 # -----------------------------------------------------------------------------
 def nearest_fill_allocate(prob):
     supply = prob["supply"].copy()
@@ -157,14 +157,14 @@ def nearest_fill_allocate(prob):
     qtt = np.zeros((n, n), dtype=float)
     tol = 1e-9
 
-    # Process supply cells from largest to smallest so big borrow sources are
-    # placed before the remaining demand is fragmented (a natural greedy order).
+    # Largest fill cells first, so that they are served before the remaining cut
+    # is fragmented (a natural greedy order).
     supply_order = np.argsort(-supply)
 
     for i in supply_order:
         if supply[i] <= tol:
             continue
-        # candidate demand cells ranked by distance from this supply cell
+        # cut cells ranked by distance from this fill cell
         order = np.argsort(dist[i, :])
         for j in order:
             if supply[i] <= tol:

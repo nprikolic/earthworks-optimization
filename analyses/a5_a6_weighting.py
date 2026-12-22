@@ -14,7 +14,7 @@ A6  one-at-a-time sweeps around the frozen parameters (d0 = 100, C1 = 0.03,
     cut-cell and fill-cell package labels against the canonical packages;
     a cell takes the package that moves most of its volume).
     With --sequencing, also the best of the 120 package orders under face
-    advance for every variant (about 7 min each, run in the background).
+    advance for every variant (one to three minutes each).
 
     python analyses/a5_a6_weighting.py [--sequencing]  -> analyses/a5_a6_results.json
 """

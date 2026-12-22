@@ -5,7 +5,7 @@ Data and code for the manuscript **"Earthworks Planning on Planar Sites: Cluster
 N. Milovanović, D. Gavran, S. Fric, V. Ilić, F. Trpčevski, S. Vranjevac, M. Lukić
 Faculty of Civil Engineering, University of Belgrade
 
-The case is the earthworks of Zlatibor Airport on a grid of 25-m cells. The allocation moves 341,094 m³ between 336 cells in 331 transports, the transports are grouped into five work packages, and the cells are worked one by one with a drainage test after every step.
+The case is the earthworks of Zlatibor Airport on a grid of 25-m cells, 336 of which carry earthwork. The allocation moves 341,094 m³ in 331 transports, the transports are grouped into five work packages, and the cells are worked one by one with a drainage test after every step.
 
 ## Contents
 
@@ -34,9 +34,9 @@ python make_tables.py       # Tables 2 and 3 of the paper, Table S5.1
 python make_tables_s5.py    # Tables S5.2 to S5.7
 ```
 
-`regression.py` solves the allocation, forms the packages and runs the sequencing, including the search over the 120 package orders (about one minute on a desktop computer; `--quick` skips the search). It ends with exit code 0 when every number equals the reference. The numbers of Tables 2 and 3 and of the comparison with the greedy rules are in `regression_reference.json`.
+`regression.py` solves the allocation, forms the packages and runs the sequencing, including the search over the 120 package orders (about one minute on a laptop computer; `--quick` skips the search). It ends with exit code 0 when every number equals the reference. The numbers of Tables 2 and 3 and of the comparison with the greedy rules are in `regression_reference.json`.
 
-The two table scripts read the stored results and write LaTeX files into `tables/`; nothing in the tables is entered by hand. To recompute a results file, run its analysis script, for example `python analyses/a9_resolution.py`.
+The two table scripts read the stored results and write LaTeX files into `tables/`; nothing in the tables is entered by hand. The folder holds the tables of S5; the two tables of the paper are written there when `make_tables.py` is run. To recompute a results file, run its analysis script, for example `python analyses/a9_resolution.py`.
 
 ## Analyses
 
